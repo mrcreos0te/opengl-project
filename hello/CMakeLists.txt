@@ -4,9 +4,11 @@ cmake_minimum_required(VERSION 3.11-3.18)
 
 project(hello)
 
+# Build a static library from the hello utility source.
 add_library(hello src/hello.cpp)
 
-# PUBLIC needed to make both hello.h and hello library available elsewhere in project
+# PUBLIC propagates the include path to any target that links against `hello`,
+# so consumers can simply #include "hello.h" without extra -I flags.
 target_include_directories(${PROJECT_NAME}
     PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
